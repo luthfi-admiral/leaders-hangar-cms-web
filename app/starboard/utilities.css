@@ -1,0 +1,169 @@
+/* ============================================================
+   STARBOARD — Admiral Design System
+   utilities.css  ·  THE SPACING SYSTEM (layout layer)
+
+   This file turns the raw `--size-*` scale (defined in
+   colors_and_type.css) into the everyday vocabulary every
+   Admiral build uses to apply rhythm. It is imported by
+   colors_and_type.css, so any surface that links the tokens
+   gets these classes for free.
+
+   ── Admiral's spacing system has three tools ──────────────
+   1. TOKENS      Raw rem scale (--size-*) + named rhythm
+                  (--space-3xs … --space-4xl). Defined in
+                  colors_and_type.css. The single source of truth.
+   2. UTILITIES   The classes in THIS file. They map tokens to
+                  margin / padding / gap in a given direction
+                  (.am-mt-200, .am-px-150, .am-gap-100) plus the
+                  layout primitives (Stack, Cluster, Grid,
+                  Gap block, Section, Container, Pad-global).
+   3. PATTERN     Custom classes on recurring components
+                  (.voyage-card, .kpi-strip) that consume the SAME
+                  tokens internally. For a recurring pattern or a
+                  real breakpoint need — never a random element.
+
+   ── Two ways to APPLY spacing ─────────────────────────────
+   • GAP-FIRST (preferred). A flex/grid parent owns the space
+     between children: .am-stack / .am-cluster / .am-grid.
+   • WRAPPERS. Divs own the space AROUND content: .am-section
+     (vertical) / .am-pad-global (gutter) / .am-container (cap).
+   • GAP BLOCK (last resort). An empty .am-gap-block div that
+     exists only to push siblings apart.
+
+   ── Reading a utility name ────────────────────────────────
+       .am-  mt        -200
+        │     │          │
+        │     │          └ scale step → --size-200 (2rem / 32px)
+        │     └ property+direction (m=margin p=padding,
+        │        t/r/b/l = side; x=inline, y=block; none=all)
+        └ Admiral namespace (won't collide with anything)
+
+   Scale steps mirror --size-*: 25 50 75 100 125 150 200 250 300
+   350 400 450 500 600 800. Step 0 = reset to zero.
+   ============================================================ */
+
+/* —— Margin —— */
+.am-m-0{margin:0;}.am-m-25{margin:var(--size-25);}.am-m-50{margin:var(--size-50);}.am-m-75{margin:var(--size-75);}.am-m-100{margin:var(--size-100);}.am-m-125{margin:var(--size-125);}.am-m-150{margin:var(--size-150);}.am-m-200{margin:var(--size-200);}.am-m-250{margin:var(--size-250);}.am-m-300{margin:var(--size-300);}.am-m-350{margin:var(--size-350);}.am-m-400{margin:var(--size-400);}.am-m-450{margin:var(--size-450);}.am-m-500{margin:var(--size-500);}.am-m-600{margin:var(--size-600);}.am-m-800{margin:var(--size-800);}
+.am-mt-0{margin-top:0;}.am-mt-25{margin-top:var(--size-25);}.am-mt-50{margin-top:var(--size-50);}.am-mt-75{margin-top:var(--size-75);}.am-mt-100{margin-top:var(--size-100);}.am-mt-125{margin-top:var(--size-125);}.am-mt-150{margin-top:var(--size-150);}.am-mt-200{margin-top:var(--size-200);}.am-mt-250{margin-top:var(--size-250);}.am-mt-300{margin-top:var(--size-300);}.am-mt-350{margin-top:var(--size-350);}.am-mt-400{margin-top:var(--size-400);}.am-mt-450{margin-top:var(--size-450);}.am-mt-500{margin-top:var(--size-500);}.am-mt-600{margin-top:var(--size-600);}.am-mt-800{margin-top:var(--size-800);}
+.am-mr-0{margin-right:0;}.am-mr-25{margin-right:var(--size-25);}.am-mr-50{margin-right:var(--size-50);}.am-mr-75{margin-right:var(--size-75);}.am-mr-100{margin-right:var(--size-100);}.am-mr-125{margin-right:var(--size-125);}.am-mr-150{margin-right:var(--size-150);}.am-mr-200{margin-right:var(--size-200);}.am-mr-250{margin-right:var(--size-250);}.am-mr-300{margin-right:var(--size-300);}.am-mr-350{margin-right:var(--size-350);}.am-mr-400{margin-right:var(--size-400);}.am-mr-450{margin-right:var(--size-450);}.am-mr-500{margin-right:var(--size-500);}.am-mr-600{margin-right:var(--size-600);}.am-mr-800{margin-right:var(--size-800);}
+.am-mb-0{margin-bottom:0;}.am-mb-25{margin-bottom:var(--size-25);}.am-mb-50{margin-bottom:var(--size-50);}.am-mb-75{margin-bottom:var(--size-75);}.am-mb-100{margin-bottom:var(--size-100);}.am-mb-125{margin-bottom:var(--size-125);}.am-mb-150{margin-bottom:var(--size-150);}.am-mb-200{margin-bottom:var(--size-200);}.am-mb-250{margin-bottom:var(--size-250);}.am-mb-300{margin-bottom:var(--size-300);}.am-mb-350{margin-bottom:var(--size-350);}.am-mb-400{margin-bottom:var(--size-400);}.am-mb-450{margin-bottom:var(--size-450);}.am-mb-500{margin-bottom:var(--size-500);}.am-mb-600{margin-bottom:var(--size-600);}.am-mb-800{margin-bottom:var(--size-800);}
+.am-ml-0{margin-left:0;}.am-ml-25{margin-left:var(--size-25);}.am-ml-50{margin-left:var(--size-50);}.am-ml-75{margin-left:var(--size-75);}.am-ml-100{margin-left:var(--size-100);}.am-ml-125{margin-left:var(--size-125);}.am-ml-150{margin-left:var(--size-150);}.am-ml-200{margin-left:var(--size-200);}.am-ml-250{margin-left:var(--size-250);}.am-ml-300{margin-left:var(--size-300);}.am-ml-350{margin-left:var(--size-350);}.am-ml-400{margin-left:var(--size-400);}.am-ml-450{margin-left:var(--size-450);}.am-ml-500{margin-left:var(--size-500);}.am-ml-600{margin-left:var(--size-600);}.am-ml-800{margin-left:var(--size-800);}
+.am-mx-0{margin-inline:0;}.am-mx-25{margin-inline:var(--size-25);}.am-mx-50{margin-inline:var(--size-50);}.am-mx-75{margin-inline:var(--size-75);}.am-mx-100{margin-inline:var(--size-100);}.am-mx-125{margin-inline:var(--size-125);}.am-mx-150{margin-inline:var(--size-150);}.am-mx-200{margin-inline:var(--size-200);}.am-mx-250{margin-inline:var(--size-250);}.am-mx-300{margin-inline:var(--size-300);}.am-mx-350{margin-inline:var(--size-350);}.am-mx-400{margin-inline:var(--size-400);}.am-mx-450{margin-inline:var(--size-450);}.am-mx-500{margin-inline:var(--size-500);}.am-mx-600{margin-inline:var(--size-600);}.am-mx-800{margin-inline:var(--size-800);}
+.am-my-0{margin-block:0;}.am-my-25{margin-block:var(--size-25);}.am-my-50{margin-block:var(--size-50);}.am-my-75{margin-block:var(--size-75);}.am-my-100{margin-block:var(--size-100);}.am-my-125{margin-block:var(--size-125);}.am-my-150{margin-block:var(--size-150);}.am-my-200{margin-block:var(--size-200);}.am-my-250{margin-block:var(--size-250);}.am-my-300{margin-block:var(--size-300);}.am-my-350{margin-block:var(--size-350);}.am-my-400{margin-block:var(--size-400);}.am-my-450{margin-block:var(--size-450);}.am-my-500{margin-block:var(--size-500);}.am-my-600{margin-block:var(--size-600);}.am-my-800{margin-block:var(--size-800);}
+
+/* —— Padding —— */
+.am-p-0{padding:0;}.am-p-25{padding:var(--size-25);}.am-p-50{padding:var(--size-50);}.am-p-75{padding:var(--size-75);}.am-p-100{padding:var(--size-100);}.am-p-125{padding:var(--size-125);}.am-p-150{padding:var(--size-150);}.am-p-200{padding:var(--size-200);}.am-p-250{padding:var(--size-250);}.am-p-300{padding:var(--size-300);}.am-p-350{padding:var(--size-350);}.am-p-400{padding:var(--size-400);}.am-p-450{padding:var(--size-450);}.am-p-500{padding:var(--size-500);}.am-p-600{padding:var(--size-600);}.am-p-800{padding:var(--size-800);}
+.am-pt-0{padding-top:0;}.am-pt-25{padding-top:var(--size-25);}.am-pt-50{padding-top:var(--size-50);}.am-pt-75{padding-top:var(--size-75);}.am-pt-100{padding-top:var(--size-100);}.am-pt-125{padding-top:var(--size-125);}.am-pt-150{padding-top:var(--size-150);}.am-pt-200{padding-top:var(--size-200);}.am-pt-250{padding-top:var(--size-250);}.am-pt-300{padding-top:var(--size-300);}.am-pt-350{padding-top:var(--size-350);}.am-pt-400{padding-top:var(--size-400);}.am-pt-450{padding-top:var(--size-450);}.am-pt-500{padding-top:var(--size-500);}.am-pt-600{padding-top:var(--size-600);}.am-pt-800{padding-top:var(--size-800);}
+.am-pr-0{padding-right:0;}.am-pr-25{padding-right:var(--size-25);}.am-pr-50{padding-right:var(--size-50);}.am-pr-75{padding-right:var(--size-75);}.am-pr-100{padding-right:var(--size-100);}.am-pr-125{padding-right:var(--size-125);}.am-pr-150{padding-right:var(--size-150);}.am-pr-200{padding-right:var(--size-200);}.am-pr-250{padding-right:var(--size-250);}.am-pr-300{padding-right:var(--size-300);}.am-pr-350{padding-right:var(--size-350);}.am-pr-400{padding-right:var(--size-400);}.am-pr-450{padding-right:var(--size-450);}.am-pr-500{padding-right:var(--size-500);}.am-pr-600{padding-right:var(--size-600);}.am-pr-800{padding-right:var(--size-800);}
+.am-pb-0{padding-bottom:0;}.am-pb-25{padding-bottom:var(--size-25);}.am-pb-50{padding-bottom:var(--size-50);}.am-pb-75{padding-bottom:var(--size-75);}.am-pb-100{padding-bottom:var(--size-100);}.am-pb-125{padding-bottom:var(--size-125);}.am-pb-150{padding-bottom:var(--size-150);}.am-pb-200{padding-bottom:var(--size-200);}.am-pb-250{padding-bottom:var(--size-250);}.am-pb-300{padding-bottom:var(--size-300);}.am-pb-350{padding-bottom:var(--size-350);}.am-pb-400{padding-bottom:var(--size-400);}.am-pb-450{padding-bottom:var(--size-450);}.am-pb-500{padding-bottom:var(--size-500);}.am-pb-600{padding-bottom:var(--size-600);}.am-pb-800{padding-bottom:var(--size-800);}
+.am-pl-0{padding-left:0;}.am-pl-25{padding-left:var(--size-25);}.am-pl-50{padding-left:var(--size-50);}.am-pl-75{padding-left:var(--size-75);}.am-pl-100{padding-left:var(--size-100);}.am-pl-125{padding-left:var(--size-125);}.am-pl-150{padding-left:var(--size-150);}.am-pl-200{padding-left:var(--size-200);}.am-pl-250{padding-left:var(--size-250);}.am-pl-300{padding-left:var(--size-300);}.am-pl-350{padding-left:var(--size-350);}.am-pl-400{padding-left:var(--size-400);}.am-pl-450{padding-left:var(--size-450);}.am-pl-500{padding-left:var(--size-500);}.am-pl-600{padding-left:var(--size-600);}.am-pl-800{padding-left:var(--size-800);}
+.am-px-0{padding-inline:0;}.am-px-25{padding-inline:var(--size-25);}.am-px-50{padding-inline:var(--size-50);}.am-px-75{padding-inline:var(--size-75);}.am-px-100{padding-inline:var(--size-100);}.am-px-125{padding-inline:var(--size-125);}.am-px-150{padding-inline:var(--size-150);}.am-px-200{padding-inline:var(--size-200);}.am-px-250{padding-inline:var(--size-250);}.am-px-300{padding-inline:var(--size-300);}.am-px-350{padding-inline:var(--size-350);}.am-px-400{padding-inline:var(--size-400);}.am-px-450{padding-inline:var(--size-450);}.am-px-500{padding-inline:var(--size-500);}.am-px-600{padding-inline:var(--size-600);}.am-px-800{padding-inline:var(--size-800);}
+.am-py-0{padding-block:0;}.am-py-25{padding-block:var(--size-25);}.am-py-50{padding-block:var(--size-50);}.am-py-75{padding-block:var(--size-75);}.am-py-100{padding-block:var(--size-100);}.am-py-125{padding-block:var(--size-125);}.am-py-150{padding-block:var(--size-150);}.am-py-200{padding-block:var(--size-200);}.am-py-250{padding-block:var(--size-250);}.am-py-300{padding-block:var(--size-300);}.am-py-350{padding-block:var(--size-350);}.am-py-400{padding-block:var(--size-400);}.am-py-450{padding-block:var(--size-450);}.am-py-500{padding-block:var(--size-500);}.am-py-600{padding-block:var(--size-600);}.am-py-800{padding-block:var(--size-800);}
+
+/* —— Auto margins (push / center) —— */
+.am-m-auto{margin:auto;}.am-mx-auto{margin-inline:auto;}.am-ml-auto{margin-left:auto;}.am-mr-auto{margin-right:auto;}.am-mt-auto{margin-top:auto;}.am-mb-auto{margin-bottom:auto;}
+
+/* —— Gap (apply on any flex / grid parent) —— */
+.am-gap-0{gap:0;}.am-gap-25{gap:var(--size-25);}.am-gap-50{gap:var(--size-50);}.am-gap-75{gap:var(--size-75);}.am-gap-100{gap:var(--size-100);}.am-gap-125{gap:var(--size-125);}.am-gap-150{gap:var(--size-150);}.am-gap-200{gap:var(--size-200);}.am-gap-250{gap:var(--size-250);}.am-gap-300{gap:var(--size-300);}.am-gap-350{gap:var(--size-350);}.am-gap-400{gap:var(--size-400);}.am-gap-450{gap:var(--size-450);}.am-gap-500{gap:var(--size-500);}.am-gap-600{gap:var(--size-600);}.am-gap-800{gap:var(--size-800);}
+.am-gap-x-0{column-gap:0;}.am-gap-x-25{column-gap:var(--size-25);}.am-gap-x-50{column-gap:var(--size-50);}.am-gap-x-75{column-gap:var(--size-75);}.am-gap-x-100{column-gap:var(--size-100);}.am-gap-x-125{column-gap:var(--size-125);}.am-gap-x-150{column-gap:var(--size-150);}.am-gap-x-200{column-gap:var(--size-200);}.am-gap-x-250{column-gap:var(--size-250);}.am-gap-x-300{column-gap:var(--size-300);}.am-gap-x-350{column-gap:var(--size-350);}.am-gap-x-400{column-gap:var(--size-400);}.am-gap-x-450{column-gap:var(--size-450);}.am-gap-x-500{column-gap:var(--size-500);}.am-gap-x-600{column-gap:var(--size-600);}.am-gap-x-800{column-gap:var(--size-800);}
+.am-gap-y-0{row-gap:0;}.am-gap-y-25{row-gap:var(--size-25);}.am-gap-y-50{row-gap:var(--size-50);}.am-gap-y-75{row-gap:var(--size-75);}.am-gap-y-100{row-gap:var(--size-100);}.am-gap-y-125{row-gap:var(--size-125);}.am-gap-y-150{row-gap:var(--size-150);}.am-gap-y-200{row-gap:var(--size-200);}.am-gap-y-250{row-gap:var(--size-250);}.am-gap-y-300{row-gap:var(--size-300);}.am-gap-y-350{row-gap:var(--size-350);}.am-gap-y-400{row-gap:var(--size-400);}.am-gap-y-450{row-gap:var(--size-450);}.am-gap-y-500{row-gap:var(--size-500);}.am-gap-y-600{row-gap:var(--size-600);}.am-gap-y-800{row-gap:var(--size-800);}
+
+
+/* ============================================================
+   LAYOUT PRIMITIVES
+   Modifiers set the real property directly (no variable
+   indirection) so the token registry stays clean.
+   ============================================================ */
+
+/* —— STACK · vertical rhythm via gap (PREFERRED over stacked margins) ——
+   Spaces direct children evenly. Default gap = --space-md (24px).
+   Children get margin-block:0 so heading margins don't fight it. */
+.am-stack { display: flex; flex-direction: column; gap: var(--space-md); }
+.am-stack > * { margin-block: 0; }
+.am-stack-3xs { gap: var(--space-3xs); }
+.am-stack-2xs { gap: var(--space-2xs); }
+.am-stack-xs  { gap: var(--space-xs); }
+.am-stack-sm  { gap: var(--space-sm); }
+.am-stack-md  { gap: var(--space-md); }
+.am-stack-lg  { gap: var(--space-lg); }
+.am-stack-xl  { gap: var(--space-xl); }
+.am-stack-2xl { gap: var(--space-2xl); }
+.am-stack-3xl { gap: var(--space-3xl); }
+
+/* —— CLUSTER · horizontal groups that wrap (buttons, chips, nav, tags) ——
+   Default gap = --space-sm (16px). align-items:center by default. */
+.am-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.am-cluster-3xs { gap: var(--space-3xs); }
+.am-cluster-2xs { gap: var(--space-2xs); }
+.am-cluster-xs  { gap: var(--space-xs); }
+.am-cluster-sm  { gap: var(--space-sm); }
+.am-cluster-md  { gap: var(--space-md); }
+.am-cluster-lg  { gap: var(--space-lg); }
+.am-cluster-between { justify-content: space-between; }
+.am-cluster-end     { justify-content: flex-end; }
+.am-cluster-top     { align-items: flex-start; }
+.am-cluster-baseline{ align-items: baseline; }
+
+/* —— GRID · equal cards / tiles with one consistent gutter ——
+   Pick a column count, or use -auto for a responsive auto-fill
+   track (min col width 16rem). Collapses to 1 col on mobile. */
+.am-grid { display: grid; gap: var(--space-md); grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.am-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.am-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.am-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.am-grid-auto { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.am-grid-gap-sm { gap: var(--space-sm); }
+.am-grid-gap-lg { gap: var(--space-lg); }
+@media (max-width: 768px) {
+  .am-grid-2, .am-grid-3, .am-grid-4 { grid-template-columns: 1fr; }
+}
+
+/* —— GAP BLOCK · an empty spacer div (LAST RESORT) ——
+   Use ONLY where a sibling genuinely cannot carry the space.
+   Add aria-hidden="true". Prefer a Stack or a margin utility. */
+.am-gap-block { flex: none; width: 100%; height: var(--space-md); }
+.am-gap-block-3xs { height: var(--space-3xs); }
+.am-gap-block-2xs { height: var(--space-2xs); }
+.am-gap-block-xs  { height: var(--space-xs); }
+.am-gap-block-sm  { height: var(--space-sm); }
+.am-gap-block-md  { height: var(--space-md); }
+.am-gap-block-lg  { height: var(--space-lg); }
+.am-gap-block-xl  { height: var(--space-xl); }
+.am-gap-block-2xl { height: var(--space-2xl); }
+
+/* ============================================================
+   SPACING WRAPPERS · own the space AROUND content
+   ============================================================ */
+
+/* —— PAD-GLOBAL · the page's horizontal gutter ——
+   One rule for every full-width section's left/right inset.
+   Fluid: 16px at mobile → 80px at desktop (--pad-global). */
+.am-pad-global { padding-inline: var(--pad-global); }
+
+/* —— SECTION · vertical padding between major page bands ——
+   Responsive via the --section-* tokens (smaller on mobile).
+   Default = --section-md. */
+.am-section { padding-block: var(--section-md); }
+.am-section-sm  { padding-block: var(--section-sm); }
+.am-section-md  { padding-block: var(--section-md); }
+.am-section-lg  { padding-block: var(--section-lg); }
+.am-section-xl  { padding-block: var(--section-xl); }
+.am-section-2xl { padding-block: var(--section-2xl); }
+
+/* —— CONTAINER · centered max-width content column ——
+   Pair with .am-pad-global on the outer band. Default cap = xl
+   (1280px). Use a size modifier to narrow editorial measure. */
+.am-container { width: 100%; max-width: var(--width-xl); margin-inline: auto; }
+.am-container-sm  { max-width: var(--width-sm); }
+.am-container-md  { max-width: var(--width-md); }
+.am-container-lg  { max-width: var(--width-lg); }
+.am-container-xl  { max-width: var(--width-xl); }
+.am-container-2xl { max-width: var(--width-2xl); }
+.am-container-full{ max-width: none; }
+
+/* —— FLOW · classic "owl" rhythm for long-form prose ——
+   When you can't put a Stack on the parent (e.g. CMS / rich-text
+   output), this spaces consecutive flow children. Default = md. */
+.am-flow > * + * { margin-block-start: var(--space-md); }
+.am-flow-sm > * + * { margin-block-start: var(--space-sm); }
+.am-flow-lg > * + * { margin-block-start: var(--space-lg); }

@@ -1,0 +1,525 @@
+/* ============================================================
+   STARBOARD — Admiral Design System
+   colors_and_type.css
+
+   Foundational tokens derived directly from the Figma source of
+   truth (Admiral System - Design System.fig). Usage counts in
+   parentheses indicate how dominant a value is in the file.
+
+   Fonts:
+     - Plus Jakarta Sans — display, headings, primary button labels
+                           (variable font, loaded via @font-face)
+     - IBM Plex Sans     — body / UI (~16k uses)
+     - IBM Plex Mono     — data, code, tokens
+
+   Colors are bucketed three ways:
+     1. Brand    — the literal admiral / starboard palette
+     2. Scale    — Primary 50→900, Neutral 50→900, Tertiary,
+                   Error, Warning, Success ramps (per /Style-Guide)
+     3. Semantic — fg / bg / border / surface intent tokens
+
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* The Admiral spacing system — utility + layout classes (Stack,
+   Cluster, Grid, Gap block, Section, Container, Pad-global, and the
+   .am-* margin/padding/gap helpers). Imported here so every surface
+   that links the tokens gets the spacing language for free. */
+@import url('./utilities.css');
+
+/* Plus Jakarta Sans — official brand font (variable, uploaded by Admiral). */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype-variations'),
+       url('fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/PlusJakartaSans-Italic-VariableFont_wght.ttf') format('truetype-variations'),
+       url('fonts/PlusJakartaSans-Italic-VariableFont_wght.ttf') format('truetype');
+}
+
+:root {
+  /* --------------------------------------------------------
+     1. BRAND — the colors the logo & marketing actually use
+     -------------------------------------------------------- */
+  --admiral-navy:        #142853;   /* deep navy, mark + body bg */
+  --admiral-navy-deep:   #050066;   /* used for shadow/dark bgs */
+  --admiral-navy-black:  #030033;   /* darkest brand surface */
+  --admiral-blue:        #3360FF;   /* primary action gradient top */
+  --admiral-blue-deep:   #0A00CC;   /* primary action gradient bottom */
+  --admiral-indigo:      #0D00FF;   /* devhaus accent / link blue */
+  --admiral-electric:    #0038FF;   /* logo sparkle / link blue 2 */
+  --admiral-violet:      #9747FF;   /* tertiary stroke / debug */
+  --admiral-amber:       #FEC84B;   /* warning accent */
+  --admiral-mint:        #D3F8DF;   /* success accent surface */
+
+  /* Brand gradient — used on every Primary button */
+  --admiral-gradient-primary: linear-gradient(180deg, #3360FF 0%, #0A00CC 100%); /* @kind color */
+  /* Primary button hover — the gradient bottom darkens (per Style-Guide) */
+  --admiral-gradient-primary-hover: linear-gradient(180deg, #3360FF 0%, #08009E 100%); /* @kind color */
+  /* Brand gradient — section headers / dark hero backgrounds */
+  --admiral-gradient-hero: linear-gradient(180deg, #00050F 0%, #002772 50%, #2C004F 100%); /* @kind color */
+  /* Brand gradient — logo "shimmer" sweep */
+  --admiral-gradient-shimmer: linear-gradient(180deg, rgba(0,56,255,0) 12%, rgba(0,56,255,0.4) 29%, #FFFFFF 50%, rgba(0,56,255,0.4) 74%, rgba(0,56,255,0) 100%); /* @kind color */
+
+  /* --------------------------------------------------------
+     2. SCALES
+     -------------------------------------------------------- */
+
+  /* Primary (electric blue) */
+  --primary-50:  #EFF4FF;
+  --primary-100: #D6E3FF;
+  --primary-200: #B9D9F4;
+  --primary-300: #8AB3F0;
+  --primary-400: #5B8DEC;
+  --primary-500: #3360FF;
+  --primary-600: #0038FF;
+  --primary-700: #004EEB;
+  --primary-800: #0C02AD;
+  --primary-900: #050066;
+
+  /* Neutral (text + surface) */
+  --neutral-50:  #FCFCFD;
+  --neutral-100: #F4F4F4;
+  --neutral-200: #E8EAED;
+  --neutral-300: #D8DADF;
+  --neutral-400: #D0D5DD;
+  --neutral-500: #98A2B3;
+  --neutral-600: #475467;
+  --neutral-700: #344054;
+  --neutral-800: #292932;
+  --neutral-900: #0E0F11;
+
+  /* Tertiary (violet, used sparingly) */
+  --tertiary-100: #F4EBFF;
+  --tertiary-200: #E9D7FE;
+  --tertiary-300: #D6BBFB;
+  --tertiary-400: #B692F6;
+  --tertiary-500: #9747FF;
+  --tertiary-600: #7A2EE6;
+  --tertiary-700: #5B1AB8;
+
+  /* Semantic ramps */
+  --success-100: #D3F8DF;
+  --success-500: #12B76A;
+  --success-700: #027A48;
+  --success-900: #054F31;
+
+  --warning-100: #FEF0C7;
+  --warning-500: #FEC84B;
+  --warning-700: #B54708;
+  --warning-900: #7A2E0E;
+
+  --error-100:   #FEE4E2;
+  --error-500:   #F04438;
+  --error-700:   #B42318;
+  --error-900:   #7A271A;
+
+  /* --------------------------------------------------------
+     3. SEMANTIC — what code should reference
+     -------------------------------------------------------- */
+  --bg-canvas:        #FFFFFF;          /* default page bg */
+  --bg-app:           var(--neutral-100); /* app shell bg (rgb 244,244,244) */
+  --bg-elevated:      #FFFFFF;          /* cards on top of canvas */
+  --bg-subtle:        #F1F0EE;          /* style-guide / editorial bg */
+  --bg-inverse:       var(--admiral-navy-black);
+  --bg-hero:          var(--admiral-gradient-hero);
+
+  --fg-strong:        #161616;          /* rgb(22,22,22) — display + h1/h2 */
+  --fg-default:       var(--neutral-700); /* body text */
+  --fg-muted:         var(--neutral-600); /* supporting / caption */
+  --fg-subtle:        rgba(22,22,22,0.6); /* labels above values */
+  --fg-on-dark:       #FFFFFF;
+  --fg-on-dark-muted: #F1F2F4;
+
+  --link:             var(--admiral-indigo);
+  --link-hover:       var(--admiral-electric);
+
+  --border-subtle:    rgba(0,0,0,0.10);
+  --border-default:   var(--neutral-300);
+  --border-strong:    var(--neutral-700);
+  --border-focus:     var(--primary-600);
+
+  --surface-overlay-light: rgba(255,255,255,0.35);
+  --surface-overlay-dark:  rgba(0,0,0,0.25);
+
+  /* --------------------------------------------------------
+     RADII
+     -------------------------------------------------------- */
+  --radius-xs:  4px;
+  --radius-sm:  8px;     /* small swatches / chips */
+  --radius-md:  10px;    /* default — buttons, inputs */
+  --radius-lg:  12px;    /* tip cards */
+  --radius-xl:  20px;    /* hero images */
+  --radius-2xl: 24px;    /* style-guide section panels */
+  --radius-pill: 9999px;
+
+  /* --------------------------------------------------------
+     SHADOWS — from /Style-Guide/Styles "Shadows" row
+     xsmall → xxlarge
+     -------------------------------------------------------- */
+  --shadow-xs:     0px 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm:     0px 1px 3px rgba(0,0,0,0.10), 0px 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:     0px 4px 8px -2px rgba(0,0,0,0.10), 0px 2px 4px -2px rgba(0,0,0,0.06);
+  --shadow-lg:     0px 12px 16px -4px rgba(0,0,0,0.08), 0px 4px 6px -2px rgba(0,0,0,0.03);
+  --shadow-xl:     0px 20px 24px -4px rgba(0,0,0,0.08), 0px 8px 8px -4px rgba(0,0,0,0.03);
+  --shadow-2xl:    0px 25px 50px -12px rgba(0,0,0,0.25);
+  --shadow-modal:  0px 4px 20px rgba(0,0,0,0.10);  /* used on Announcement, Tip, Sidebar cards */
+  --shadow-button: 0px 4px 12px rgba(0,56,255,0.15);  /* primary button drop */
+
+  /* --------------------------------------------------------
+     SPACING — Admiral rhythm scale (16px base).
+     Use rem tokens for ALL spacing, font-size, and content
+     widths. Exceptions: 1px borders, 14px body (0.875rem),
+     2px micro-gaps (0.125rem).
+
+     Token format: --size-{rem*100}, e.g. --size-100 = 1rem.
+     This is the RAW scale. The friendly t-shirt names below
+     (--space-3xs … --space-4xl) and the utility classes in
+     utilities.css both map straight onto it.
+     Pixel aliases further down are kept as fallback only.
+     -------------------------------------------------------- */
+  --size-25:   0.25rem;   /*   4px */
+  --size-50:   0.5rem;    /*   8px */
+  --size-75:   0.75rem;   /*  12px */
+  --size-100:  1rem;      /*  16px */
+  --size-125:  1.25rem;   /*  20px */
+  --size-150:  1.5rem;    /*  24px */
+  --size-200:  2rem;      /*  32px */
+  --size-250:  2.5rem;    /*  40px */
+  --size-300:  3rem;      /*  48px */
+  --size-350:  3.5rem;    /*  56px */
+  --size-400:  4rem;      /*  64px */
+  --size-450:  4.5rem;    /*  72px */
+  --size-500:  5rem;      /*  80px */
+  --size-600:  6rem;      /*  96px */
+  --size-800:  8rem;      /* 128px */
+  --size-1000: 10rem;     /* 160px */
+  --size-1200: 12rem;     /* 192px */
+  --size-1600: 16rem;     /* 256px */
+  --size-2000: 20rem;     /* 320px */
+
+  /* Width tokens for content / containers */
+  --width-sm:  40rem;     /*  640px */
+  --width-md:  48rem;     /*  768px */
+  --width-lg:  64rem;     /* 1024px */
+  --width-xl:  80rem;     /* 1280px */
+  --width-2xl: 90rem;     /* 1440px */
+
+  /* Named rhythm (t-shirt) tokens — the everyday vocabulary for
+     hand-written CSS, Stack/Cluster/Section gaps, and pattern
+     classes. Each maps onto a raw --size-* step so there is one
+     source of truth. Prefer these names in component CSS; prefer
+     the .am-*-{step} utilities in markup. */
+  --space-3xs: var(--size-25);   /*   4px — hairline gaps, icon↔label */
+  --space-2xs: var(--size-50);   /*   8px — chip padding, tight rows */
+  --space-xs:  var(--size-75);   /*  12px — compact stacks */
+  --space-sm:  var(--size-100);  /*  16px — default body rhythm, cluster gap */
+  --space-md:  var(--size-150);  /*  24px — card padding, default stack gap */
+  --space-lg:  var(--size-200);  /*  32px — group separation */
+  --space-xl:  var(--size-300);  /*  48px — sub-section breaks */
+  --space-2xl: var(--size-400);  /*  64px — between content blocks */
+  --space-3xl: var(--size-600);  /*  96px — section padding (desktop) */
+  --space-4xl: var(--size-800);  /* 128px — hero / divider breathing room */
+
+  /* Page horizontal gutter — one fluid value for every full-width
+     band's left/right inset. 16px (mobile) → 80px (desktop). Drives
+     the .am-pad-global wrapper. */
+  --pad-global: clamp(1rem, 5vw, 5rem);
+
+  /* Section vertical rhythm — responsive padding between major page
+     bands. Smaller on mobile. Drives the .am-section wrapper. */
+  --section-sm:  var(--size-200);   /* 32px */
+  --section-md:  var(--size-400);   /* 64px */
+  --section-lg:  var(--size-600);   /* 96px */
+  --section-xl:  var(--size-800);   /* 128px */
+  --section-2xl: var(--size-1000);  /* 160px */
+
+  /* Legacy px aliases — DO NOT use in new code; kept only so
+     existing components don't break while we migrate to rem. */
+  --space-1:  var(--size-25);
+  --space-2:  var(--size-50);
+  --space-3:  var(--size-75);
+  --space-4:  var(--size-100);
+  --space-5:  var(--size-125);
+  --space-6:  var(--size-150);
+  --space-8:  var(--size-200);
+  --space-10: var(--size-250);
+  --space-12: var(--size-300);
+  --space-16: var(--size-400);
+  --space-20: var(--size-500);
+  --space-24: var(--size-600);
+  --space-32: var(--size-800);
+
+  /* --------------------------------------------------------
+     TYPE — RAW SCALE
+     Three families, one job each:
+       --font-display  Plus Jakarta Sans  (display, headings, buttons)
+       --font-body     IBM Plex Sans      (everything else, including UI)
+       --font-mono     IBM Plex Mono      (data, code, tokens)
+     -------------------------------------------------------- */
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body:    'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type sizes — match Style-Guide TypeStyle definitions exactly */
+  --text-display-2xl-size:   72px;  --text-display-2xl-lh: 1.2;
+  --text-display-xl-size:    60px;  --text-display-xl-lh:  1.2;
+  --text-display-lg-size:    48px;  --text-display-lg-lh:  1.2;   /* h1 desktop / h2 desktop */
+  --text-h2-size:            48px;  --text-h2-lh:          1.2;
+  --text-h3-size:            40px;  --text-h3-lh:          1.2;
+  --text-h4-size:            32px;  --text-h4-lh:          1.3;
+  --text-h5-size:            24px;  --text-h5-lh:          1.4;
+  --text-h6-size:            20px;  --text-h6-lh:          1.4;
+  --text-lg-size:            18px;  --text-lg-lh:          1.5;   /* "Text medium" */
+  --text-md-size:            16px;  --text-md-lh:          1.5;   /* "Text regular" — body default */
+  --text-sm-size:            14px;  --text-sm-lh:          1.5;
+  --text-xs-size:            12px;  --text-xs-lh:          1.5;
+
+  /* Tagline (uppercased small caps style used in editorial) */
+  --tagline-size:    14px;
+  --tagline-tracking:0.15em;
+
+  /* Letter-spacing for display sizes (-2% on display per Style-Guide) */
+  --tracking-display: -0.02em;
+
+  /* --------------------------------------------------------
+     MOTION — codified from preview/micro-interactions.html.
+     Durations are the approved 8-step timing scale. Three
+     easings only: ease-out (enter/hover), ease-in (exit),
+     spring (Command palette only — the one playful motion).
+     -------------------------------------------------------- */
+  --duration-1: 60ms;    /* scroll-edge elastic resistance */
+  --duration-2: 80ms;    /* destructive press, filter header tint */
+  --duration-3: 100ms;   /* checkbox/radio state, validation bg */
+  --duration-4: 120ms;   /* row select, sibling dim, link color */
+  --duration-5: 140ms;   /* focal glow, card hover lift, menu highlight */
+  --duration-6: 160ms;   /* skeleton cross-fade, validation icon */
+  --duration-7: 200ms;   /* toast entry, hover card, empty-state fade-up */
+  --duration-8: 220ms;   /* drawer slide, command palette, tab switch */
+
+  --ease-out:    cubic-bezier(0, 0, 0.2, 1);     /* default — enter, hover, glow */
+  --ease-in:     cubic-bezier(0.4, 0, 1, 1);     /* exits only — fade, close */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);/* Command palette only */
+  --ease-panel:  cubic-bezier(0.32, 0.72, 0, 1); /* drawer / sheet slide */
+
+  /* Named motion shorthands — the choreography vocabulary */
+  --motion-focus-primary:  var(--duration-5) var(--ease-out);  /* focal glow */
+  --motion-row-change:     var(--duration-4) var(--ease-out);  /* table rows, selection */
+  --motion-status-change:  180ms var(--ease-out);              /* pills, KPI cross-fade */
+  --motion-overlay-enter:  var(--duration-7) var(--ease-out);  /* dialog/backdrop in */
+  --motion-overlay-exit:   var(--duration-6) var(--ease-in);   /* dialog/backdrop out */
+  --motion-panel-slide:    var(--duration-8) var(--ease-panel);/* sheet/drawer travel */
+
+  /* Focal glow + sibling dimming (shared across fields, cards, rows) */
+  --shadow-focus-soft: 0 0 0 1px rgba(51,96,255,0.08), 0 0 20px rgba(51,96,255,0.14);
+  --shadow-focus-ring: 0 0 0 3px rgba(51,96,255,0.12);
+  --opacity-dimmed-sibling: 0.7;
+  --opacity-dimmed-header:  0.85;
+
+  /* List stagger — per-row delay for enter sequences (cap at 8 rows) */
+  --stagger-step: 30ms;
+}
+
+/* ============================================================
+   MOTION KEYFRAME LIBRARY
+   Shared enter/exit choreography. Components reference these by
+   name; never define one-off keyframes in component CSS.
+   ============================================================ */
+
+/* Section / empty-state reveal — 12px fade-up */
+@keyframes ad-fade-up {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Overlay enter — dialogs, popovers, command palette */
+@keyframes ad-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Backdrop / scrim fade */
+@keyframes ad-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Sheets, drawers, toasts */
+@keyframes ad-slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes ad-slide-in-left  { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes ad-slide-in-up    { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+/* Skeleton shimmer — travels left → right (AIS feed time direction) */
+@keyframes ad-shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+/* Chart line reveal — pair with stroke-dasharray = path length */
+@keyframes ad-draw {
+  from { stroke-dashoffset: var(--ad-draw-length, 1000); }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Chart bar enter — grow from baseline (set transform-origin bottom) */
+@keyframes ad-grow-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   The system promise (README "Reduce motion respected") made
+   real: collapse every transition/animation to near-instant.
+   Opacity fades survive as 1ms snaps; movement is removed.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   SEMANTIC TYPE STYLES
+   ============================================================ */
+
+html, body {
+  font-family: var(--font-body);
+  font-size: var(--text-md-size);
+  line-height: var(--text-md-lh);
+  color: var(--fg-default);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-display-lg-size);
+  line-height: var(--text-display-lg-lh);
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-strong);
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-lh);
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-strong);
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-lh);
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-strong);
+}
+
+h4, .h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-h4-size);
+  line-height: var(--text-h4-lh);
+  color: var(--fg-strong);
+}
+
+h5, .h5 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-h5-size);
+  line-height: var(--text-h5-lh);
+  color: var(--fg-strong);
+}
+
+h6, .h6 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-h6-size);
+  line-height: var(--text-h6-lh);
+  color: var(--fg-strong);
+}
+
+p, .text-md {
+  font-family: var(--font-body);
+  font-size: var(--text-md-size);
+  line-height: var(--text-md-lh);
+  color: var(--fg-default);
+}
+
+.text-lg { font-size: var(--text-lg-size); line-height: var(--text-lg-lh); }
+.text-sm { font-size: var(--text-sm-size); line-height: var(--text-sm-lh); }
+.text-xs { font-size: var(--text-xs-size); line-height: var(--text-xs-lh); }
+
+.tagline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--tagline-size);
+  letter-spacing: var(--tagline-tracking);
+  text-transform: uppercase;
+  color: var(--fg-strong);
+}
+
+/* Link policy — underline is the affordance for INLINE TEXT LINKS
+   ("navlinks": hyperlinks sitting in running prose) ONLY. A bare
+   <a> is colored but NOT underlined, so UI affordances built on
+   anchors — drawer/sidebar nav rows, footer columns, tiles, cards,
+   menu items — stay clean. Opt INTO the underline with .link, or
+   author inline prose links inside a .prose block. */
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+a:hover { color: var(--link-hover); }
+
+.link,
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.link:hover, .prose a:hover { color: var(--link-hover); }
+
+code, kbd, pre, samp, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+
+/* Mobile sizes from Style-Guide TypeStyle — apply at <=768px */
+@media (max-width: 768px) {
+  h1, .h1 { font-size: 36px; }
+  h2, .h2 { font-size: 36px; }
+  h3, .h3 { font-size: 32px; }
+  h4, .h4 { font-size: 24px; line-height: 1.4; }
+  h5, .h5 { font-size: 20px; }
+  h6, .h6 { font-size: 18px; }
+}
+
+/* Section rhythm compresses on mobile so bands don't eat the screen.
+   Tokens stay the same name — only their value drops. */
+@media (max-width: 768px) {
+  :root {
+    --section-sm:  var(--size-150);   /* 24px */
+    --section-md:  var(--size-250);   /* 40px */
+    --section-lg:  var(--size-300);   /* 48px */
+    --section-xl:  var(--size-400);   /* 64px */
+    --section-2xl: var(--size-500);   /* 80px */
+  }
+}
